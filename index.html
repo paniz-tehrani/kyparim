@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beauty Land</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial;
+            background-color: #fff5f8;
+            color: #49333c;
+        }
+
+        header {
+            background-color: #e9a1bd;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            font-size: 35px;
+        }
+
+        nav {
+            background-color: #bd668b;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffe1ed;
+        }
+
+        .search {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .search input {
+            width: 250px;
+            padding: 10px;
+            border: 1px solid #e9a1bd;
+            border-radius: 8px;
+        }
+
+        .search button {
+            padding: 10px 20px;
+            background-color: #bd668b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #bd668b;
+            margin: 30px;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product {
+            background-color: white;
+            width: 200px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #e8c4d2;
+        }
+
+        .product img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        .product h3 {
+            color: #bd668b;
+        }
+
+        .product p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .product button {
+            background-color: #bd668b;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+        }
+
+        .about {
+            background-color: #f9dce8;
+            padding: 25px;
+            text-align: center;
+            margin: 30px;
+            border-radius: 15px;
+        }
+
+        footer {
+            background-color: #bd668b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- قسمت بالای سایت -->
+
+    <header>
+
+        <h1>Beauty Land</h1>
+
+        <p>دنیای زیبایی، انتخابی برای تو</p>
+
+        <p>فروشگاه اینترنتی لوازم آرایشی و بهداشتی</p>
+
+    </header>
+
+
+    <!-- منوی سایت -->
+
+    <nav>
+
+        <a href="#home">صفحه اصلی</a>
+
+        <a href="#products">محصولات</a>
+
+        <a href="#about">درباره ما</a>
+
+        <a href="#contact">ارتباط با ما</a>
+
+    </nav>
+
+
+<input type="text" id="search" placeholder="نام محصول را وارد کنید">
+
+<button onclick="searchProduct()">جستجو</button>
+
+<script>
+function searchProduct() {
+    let name = document.getElementById("search").value;
+
+    let products = document.querySelectorAll(".product");
+
+    for (let product of products) {
+        if (product.innerText.includes(name)) {
+            product.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+            return;
+        }
+    }
+
+    alert("محصول مورد نظر پیدا نشد!");
+}
+</script>
+        
+
+    <!-- محتوای اصلی سایت -->
+
+    <main id="home">
+
+        <section id="products">
+
+            <h2>محصولات پربازدید</h2>
+
+            <div class="products">
+
+
+                <!-- محصول اول -->
+
+                <div class="product">
+
+                    <img src="Lipstick.jpg" alt="رژ لب">
+
+                    <h3>رژ لب</h3>
+<button>افزودن به سبد خرید</button>
+<button>حذف محصول</button>
+                    <p>رژ لب با رنگ های زیبا</p>
+
+                    <p>قیمت: ۲۵۰ هزار تومان</p>
+
+                </div>
+
+
+                <!-- محصول دوم -->
+
+                <div class="product">
+
+                    <img src="Mascara.jpg" alt="ریمل">
+
+                    <h3>ریمل</h3>
+<button>افزودن به سبد خرید</button>
+<button>حذف محصول</button>
+<p>ریمل حجم دهنده مژه</p>
+
+                    <p>قیمت: ۷۰۰ هزار تومان</p>
+
+                </div>
+
+
+                <!-- محصول سوم -->
+
+                <div class="product">
+
+                    <img src="Perfume.jpg" alt="عطر">
+
+                    <h3>عطر</h3>
+<button>افزودن به سبد خرید</button>
+<button>حذف محصول</button>
+                    <p>عطر خوشبو و جذاب</p>
+
+                    <p>قیمت: ۹۹۷ هزار تومان</p>
+
+                </div>
+
+
+                <!-- محصول چهارم -->
+
+                <div class="product">
+
+                    <img src="Foundation.jpg" alt="کرم پودر">
+
+                    <h3>کرم پودر</h3>
+<button>افزودن به سبد خرید</button>
+<button>حذف محصول</button>
+                    <p>کرم پودر با پوشش عالی</p>
+
+                    <p>قیمت: ۶۸۹ هزار تومان</p>
+
+                </div>
+
+
+                <!-- محصول پنجم -->
+
+                <div class="product">
+
+                    <img src="Blush.jpg" alt="رژگونه">
+
+                    <h3>رژگونه</h3>
+<button>افزودن به سبد خرید</button>
+<button>حذف محصول</button>
+                    <p>رژگونه با رنگ طبیعی</p>
+
+                    <p>قیمت: ۲۲۰ هزار تومان</p>
+
+                    
+                </div>
+
+
+                <!-- محصول ششم -->
+
+                <div class="product">
+
+                    <img src="Nailpolish.jpg" alt="لاک ناخن">
+
+                    <h3>لاک ناخن</h3>
+<button>افزودن به سبد خرید</button>
+<button>حذف محصول</button>
+                    <p>لاک ناخن با رنگ های متنوع</p>
+
+                    <p>قیمت: ۹۰ هزار تومان</p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- درباره فروشگاه -->
+
+        <section class="about" id="about">
+
+            <h2>درباره فروشگاه ما</h2>
+
+            <p>
+به فروشگاه beauty land خوش آمدید.
+            ما بهترین محصولات آرایشی و بهداشتی را برای زیبایی و رضایت شما ارائه میدهیم.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- قسمت پایانی سایت -->
+
+    <footer id="contact">
+
+        <p>راه های ارتباط با ما</p>
+
+        <p>ایمیل: beautyland@gmail.com</p>
+
+        <p>
+تمامی حقوق مادی و معنوی این سایت متعلق به فروشگاه من است.     
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
+   
+    
